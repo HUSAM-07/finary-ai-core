@@ -120,4 +120,8 @@ module ApplicationHelper
       total = items.sum(&money_method)
       negate ? -total : total
     end
+
+    def available_ai_models
+      Provider::Ollama::MODELS
+    end
 end

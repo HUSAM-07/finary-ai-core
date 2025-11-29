@@ -8,7 +8,9 @@
                 data: { chat_target: "form" } do |f| %>
 
     <%# In the future, this will be a dropdown with different AI models %>
-    <%= f.hidden_field :ai_model, value: "gpt-4.1" %>
+    <%# In the future, this will be a dropdown with different AI models %>
+    <% selected_model = chat&.messages&.where(type: "UserMessage")&.last&.ai_model || available_ai_models.first %>
+    <%= f.select :ai_model, available_ai_models, { selected: selected_model }, class: "text-xs border-0 bg-transparent focus:ring-0 cursor-pointer" %>
 
     <%= f.text_area :content, placeholder: "Ask anything ...", value: message_hint,
                   class: "w-full border-0 focus:ring-0 text-sm resize-none px-1 bg-transparent",

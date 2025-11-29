@@ -79,7 +79,7 @@ gem "aasm"
 gem "after_commit_everywhere", "~> 1.0"
 
 # AI
-gem "ruby-openai"
+gem "ollama-ai", "~> 1.3.0"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows]
